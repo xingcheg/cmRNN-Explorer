@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f7f5">
+<meta name="description" content="Watch a choice-memory recurrent neural network learn from each draw. Explore 617 Iowa gambling task sessions from ten studies, compare fitted models and try a short task.">
+<title>How the cmRNN learns · cmRNN Explorer</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script defer src="assets/data.js"></script>
+<script defer src="assets/models.js"></script>
+<script defer src="assets/summary.js"></script>
+<script defer src="assets/weights.js"></script>
+<script defer src="assets/inference.js"></script>
+<script defer src="assets/ui.js"></script>
+<script defer src="assets/cards.js"></script>
+<script defer src="assets/learn.js"></script>
+<script defer src="assets/choices.js"></script>
+<script defer src="assets/research.js"></script>
+<script defer src="assets/sessions.js"></script>
+<script defer src="assets/app.js"></script>
+</head>
+<body>
+<a href="#content" class="skip">Skip to content</a>
+<header class="top">
+  <div class="wrap topinner">
+    <a class="brand" href="#learn" aria-label="cmRNN Explorer home"><img src="assets/icon.svg" alt="" width="35" height="35"><span>cmRNN <span>Explorer</span></span></a>
+    <nav aria-label="Explore" id="nav">
+      <a href="#learn">How it learns</a><a href="#data">Study data</a><a href="#models">Models</a><a href="#replay">Trial replay</a><a href="#lab">Sequence lab</a>
+    </nav>
+    <div class="topright">
+      <a class="btn primary playigt" href="#play"><svg viewBox="0 0 20 20" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M4.3 3.6q0-2.2 2-1.2l11 6.5q1.8 1.1 0 2.2l-11 6.5q-2 1-2-1.2z"/></svg>Play the IGT</a>
+      <button class="iconbtn menubtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Open navigation" id="menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6H21M3 12H21M3 18H21"/></svg></button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="content" tabindex="-1"><noscript>Enable JavaScript to run the models in your browser. This demo works offline.</noscript></main>
+<footer>
+  <div class="wrap">
+    <div><a class="brand" href="#learn"><img src="assets/icon.svg" alt="" width="28" height="28"> <span>cmRNN <span>Explorer</span></span></a>
+      <p>Xingche Guo, Yuan Bian &amp; Yuanjia Wang</p></div>
+    <div class="footlinks"><a href="#about">Methods &amp; credits</a><a href="#data">Get the data</a><a href="https://xingcheg.github.io/PRT-Explorer/" target="_blank" rel="noopener noreferrer">PRT Explorer ↗</a></div>
+  </div>
+</footer>
+<dialog id="modal" aria-labelledby="modal-title"></dialog>
+<div id="tip" role="tooltip" hidden></div><div id="status" role="status" class="sr"></div>
+</body>
+</html>
