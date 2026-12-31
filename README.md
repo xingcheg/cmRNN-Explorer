@@ -1,6 +1,6 @@
 # cmRNN Explorer
 
-An interactive companion to **A hierarchy of learning rules reveals when interacting memories help predict human choices**, by Xingche Guo, Yuan Bian and Yuanjia Wang.
+An interactive companion to **[A hierarchy of learning rules reveals when interacting memories help predict human choices](https://doi.org/10.31234/pfbgm)**, by Xingche Guo, Yuan Bian and Yuanjia Wang. The [cmRNN repository](https://github.com/xingcheg/cmRNN) includes the model code, pretrained networks and instructions for reproducing the paper.
 
 [**Open the live Explorer**](https://xingcheg.github.io/cmRNN-Explorer/) · [Download for offline use](https://github.com/xingcheg/cmRNN-Explorer/archive/refs/heads/main.zip) · [Watch the learning demonstration](learning-preview.mp4) · [Compare L1, L2 and L3](comparison.png) · [Watch the three choice rules](choice-preview.mp4) · [Data notes](docs/DATA.md) · [Numerical checks](scripts/validation.csv)
 

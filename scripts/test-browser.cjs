@@ -28,6 +28,11 @@ await page.goto(local);
 await page.waitForSelector('.board');
 assert.equal(await ev(()=>learn.frame.id),'l3r4');
 assert.deepEqual(await ev(()=>$$('.allmap').map(m=>$$('.gateDial',m).length)),[16,16,16,16]);
+// Both resources open separately, keeping the current draw in the Explorer.
+assert.deepEqual(await ev(()=>$$('.learnintro .study-links a').map(a=>[a.href,a.target,a.relList.contains('noopener')])),[
+ ['https://doi.org/10.31234/pfbgm','_blank',true],
+ ['https://github.com/xingcheg/cmRNN','_blank',true]
+]);
 const initial=await ev(()=>learn.frame.probs.slice());
 assert.equal(await ev(()=>learn.i),3);
 // Detailed numerical checks stay in the test suite.

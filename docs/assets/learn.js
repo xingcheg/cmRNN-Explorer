@@ -37,7 +37,14 @@ function stageHeading(n,title,fn){
 function learnPage(){
   deactivate=()=>{stopLearn();choices.disconnect()};
   main.innerHTML=`<div class="learnintro">
-    <div><p class="eyebrow">Iowa gambling task</p>
+    <div>
+      <div class="learn-meta">
+        <p class="eyebrow">Iowa gambling task</p>
+        <div class="study-links">
+          <a href="https://doi.org/10.31234/pfbgm" target="_blank" rel="noopener noreferrer" aria-label="PsyArXiv preprint (opens in a new tab)">PsyArXiv<span> preprint</span> ${icon('external',13)}</a>
+          <a href="https://github.com/xingcheg/cmRNN" target="_blank" rel="noopener noreferrer" aria-label="Code on GitHub for cmRNN (opens in a new tab)"><span>Code on </span>GitHub ${icon('external',13)}</a>
+        </div>
+      </div>
       <h1>How the <span title="Choice-memory recurrent neural network">cmRNN</span> <em>learns</em></h1>
       <p class="lead">A choice-memory RNN updates all four decks from one card. It encodes the same gain and loss differently for chosen and unchosen decks.</p>
     </div>
