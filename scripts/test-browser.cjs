@@ -32,6 +32,10 @@ const initial=await ev(()=>learn.frame.probs.slice());
 assert.equal(await ev(()=>learn.i),3);
 // Detailed numerical checks stay in the test suite.
 const checkHome=async()=>{
+ assert.equal(await ev(()=>$$('#alllevels .update-equation').length),1);
+ assert.equal(await ev(()=>$('.update-terms').textContent.replace(/\s/g,'')),'Memoryj←(1−Ratej)×Memoryj+Ratej×Targetj');
+ assert.equal(await ev(()=>$('.update-decks').textContent),'j ∈ {A, B, C, D}');
+ assert.deepEqual(await ev(()=>$$('.update-terms sub').map(el=>el.textContent)),Array(5).fill('j'));
  assert.deepEqual(await ev(()=>$$('#alllevels + #choicerules + .crosslinks a').map(link=>link.hash)),['#replay','#lab']);
  assert.equal(await ev(()=>$$('#unitjump,#detailfold,#memories,#rulegraph,#inside,#comparelevels,#levelprobs').length),0);
  assert(!await ev(()=>/inspect (?:values|numerical details)/i.test(main.textContent)));
@@ -321,7 +325,8 @@ for(const l of [1,2,3]){
    let maxError=0;
    for(let d=0;d<4;d++)for(let u=0;u<r;u++){
      const {rate,target}=gateDetails(d,u);
-     maxError=Math.max(maxError,Math.abs(rate-f.rate[d][u]),Math.abs(target-f.target[d][u]));
+     const updated=(1-rate)*f.before[d][u]+rate*target;
+     maxError=Math.max(maxError,Math.abs(updated-f.after[d][u]),Math.abs(rate-f.rate[d][u]),Math.abs(target-f.target[d][u]));
    }
    const effect=source=>{
      const state=f.before.map(row=>row.slice());
@@ -456,6 +461,7 @@ for(const w of [320,390,660,768,820,920,1024,1440]){
   for(const v of ['learn','replay','data','models','lab','play','about']){
     await goto(v);
     assert(await ev(()=>document.body.scrollWidth<=innerWidth+1),'horizontal overflow on '+v+' at '+w);
+    if(v==='learn')assert(await ev(()=>$('.update-rule').scrollWidth<=$('.update-rule').clientWidth+1),'equation overflow at '+w);
     assert(!await ev(()=>/\b(?:NaN|undefined|Infinity)\b/.test(main.textContent)),'missing value on '+v+' at '+w)
   }
 }

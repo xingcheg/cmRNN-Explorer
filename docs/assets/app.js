@@ -22,8 +22,8 @@ function navigate(){
   if(page==='lab')labPage();
   if(page==='play')playPage();
   if(page==='about')aboutPage();
-  if(location.hash==='#choicerules'){
-    const panel=$('#choicerules');
+  if(location.hash==='#choicerules'||location.hash==='#alllevels'){
+    const panel=$(location.hash);
     panel.scrollIntoView({block:panel.offsetHeight>innerHeight-50?'start':'center',behavior:'instant'});
   }else window.scrollTo(0,0);
 }

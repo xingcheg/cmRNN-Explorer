@@ -72,8 +72,20 @@ function learnPage(){
     </div>
   </section>
   <div class="learningnote" id="learningnote"></div>
-  <section class="panel panorama" id="alllevels">
-    <div class="panoheader"><div><h2>Which memories guide learning?</h2><p><span class="platekey">${eventDiamond(true)}Chosen ${eventDiamond(false)}Unchosen</span></p></div>${overviewGuide()}</div>
+  <section class="panel panorama" id="alllevels" aria-labelledby="learningheading">
+    <div class="panoheader"><div><h2 id="learningheading">Which memories guide learning?</h2><p><span class="platekey">${eventDiamond(true)}Chosen ${eventDiamond(false)}Unchosen</span></p></div>${overviewGuide()}</div>
+    <figure class="update-rule">
+      <div class="update-equation" role="math" aria-label="For each deck j in A, B, C and D, multiply the previous memory by one minus the learning rate, then add the learning rate times the target.">
+        <span class="update-terms" aria-hidden="true">
+          <span class="memory-term">Memory<sub>j</sub></span>
+          <span class="update-arrow">←</span>
+          <span class="retained-term">(1 − <span class="rate-term">Rate<sub>j</sub></span>) × <span class="memory-term">Memory<sub>j</sub></span></span>
+          <span class="learned-term">+ <span class="rate-term">Rate<sub>j</sub></span> × <span class="target-term">Target<sub>j</sub></span></span>
+        </span>
+        <span class="update-decks" aria-hidden="true"><var>j</var> ∈ {A, B, C, D}</span>
+      </div>
+      <figcaption>All three levels share this update equation. They differ in what determines the learning rate and target for each memory unit.</figcaption>
+    </figure>
     <div id="panoramas"></div>
   </section>
   ${choices.section()}

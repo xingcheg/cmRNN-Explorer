@@ -1648,6 +1648,75 @@ nav a[aria-current]:after{height:2px;background:var(--ink)}
  .feature .lanehead .dialrow .targetmark:before{content:"&";font-style:normal}
 }
 
+/* A shared update, shown once above the three learning rules. */
+.update-rule{
+  text-align:center;background:var(--diagram);border-radius:14px 14px 0 0;position:relative;
+  padding:21px 20px 19px;container-type:inline-size
+}
+.update-equation,.update-terms{display:flex;justify-content:center;align-items:baseline}
+.update-equation{
+  font:400 clamp(18px,2.45cqw,26px)/1.34 var(--serif);
+  color:#d3d5dd;gap:1.35em;white-space:nowrap
+}
+.update-terms{gap:.32em}
+.update-terms sub{font:italic .67em/0 var(--serif);vertical-align:-.24em;margin:0 .09em 0 .04em}
+.update-arrow{color:#ececf1;margin:0 .12em}
+.memory-term{color:var(--c-own)}
+.rate-term{color:#f2e1b8}
+.target-term{color:var(--c-event)}
+.update-decks{color:#b5bac7;font-size:.74em}
+.update-decks var{font-size:1.07em}
+.update-rule figcaption{
+  font-size:14px;color:#c4c6cf;line-height:1.5;margin:10px auto 0;text-wrap:balance
+}
+@container (max-width:840px){
+  .update-rule figcaption{font-size:13.5px}
+}
+@container (max-width:630px){
+  .update-equation{flex-direction:column;align-items:center;gap:7px;font-size:clamp(15px,3.7cqw,21px)}
+  .update-decks{font-size:15px}
+  .update-rule figcaption{margin-top:9px;font-size:13px}
+}
+@container (max-width:420px){
+  .update-equation{font-size:clamp(14px,5.35cqw,20px)}
+  .update-terms{display:grid;grid-template-columns:auto auto auto;text-align:left;row-gap:.32em}
+  .learned-term{grid-column:3}
+}
+@media(max-width:760px){
+  .update-rule{border-radius:14px;margin-bottom:20px}
+}
+@media(max-width:660px){
+  .update-rule{padding:16px 10px}
+}
+/* The desktop comparison shares a single surface under the equation. */
+@media(min-width:761px){
+  .update-rule:after{content:"";height:1px;background:#303036;position:absolute;bottom:0;left:20px;right:20px}
+  #panoramas{gap:0;--plate-inset:clamp(10px,1.45vw,21px)}
+  #panoramas .platehead{
+    margin:0;background:var(--diagram);color:#f1f2f5;padding:17px var(--plate-inset) 0;
+    position:relative
+  }
+  #panoramas .platehead:hover{color:#c2dbfc}
+  #panoramas .platehead svg{color:#abbada}
+  #panoramas .platehead b{color:var(--c-event);background:#1b302d}
+  #panoramas [data-model="2"] .platehead b{color:var(--c-own);background:#1b293b}
+  #panoramas [data-model="3"] .platehead b{color:var(--c-cross);background:#302336}
+  #panoramas .miniboard{position:relative;padding:12px var(--plate-inset) 15px;border-radius:0}
+  #panoramas .plate:first-child .miniboard{border-bottom-left-radius:14px}
+  #panoramas .plate:last-child .miniboard{border-bottom-right-radius:14px}
+  #panoramas .plate:not(:first-child) :is(.miniboard,.platehead):before{content:"";position:absolute;width:1px;top:17px;left:0;bottom:0;background:#303036}
+  #panoramas .plate:not(:first-child) .miniboard:before{top:0;bottom:19px}
+  #panoramas .plate p{padding-inline:var(--plate-inset)}
+  #panoramas .platehead:focus-visible{outline-offset:-3px}
+  @media(max-width:940px){
+    #panoramas{--plate-inset:9px}
+    #panoramas .platehead{gap:5px;font-size:13px}
+    #panoramas .platehead b{padding:6px}
+    #panoramas .platehead svg{display:none}
+    #panoramas .plate p{font-size:13px}
+  }
+}
+
 /* The second comparison starts at the updated memories. */
 #choicerules{scroll-margin-top:18px}
 #choicewidth{margin:-8px 0 16px}
